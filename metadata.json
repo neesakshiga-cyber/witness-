@@ -1,0 +1,6 @@
+{
+  "name": "Witness Church",
+  "description": "The official app of Witness Church, Vikarabad, India. Join us for live worship, daily Bible verses, prayer requests, sermons, and more.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

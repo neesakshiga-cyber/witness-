@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper to check if user is logged in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Helper to get user document
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    // Helper to check if user is approved Pastor Admin
+    function isPastorAdmin() {
+      return isSignedIn() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+        getUserData().role == 'Pastor Admin';
+    }
+    
+    // Helper to check if user is approved Member or Pastor Admin
+    function isApprovedUser() {
+      return isSignedIn() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+        (getUserData().status == 'Approved' || getUserData().role == 'Pastor Admin');
+    }
+
+    // Rules for users collection
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isPastorAdmin());
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      // Only Pastor Admin can change roles or status, members can only update their other info
+      allow update: if isSignedIn() && (
+        isPastorAdmin() || 
+        (request.auth.uid == userId && 
+         request.resource.data.role == resource.data.role && 
+         request.resource.data.status == resource.data.status)
+      );
+      allow delete: if isPastorAdmin();
+    }
+
+    // Rules for prayer requests
+    match /prayer_requests/{requestId} {
+      allow create: if isSignedIn();
+      allow read, update, delete: if isPastorAdmin() || (isSignedIn() && (
+        resource.data.email == request.auth.token.email || 
+        getUserData().name == resource.data.name
+      ));
+    }
+
+    // Rules for sermons, events, gallery, songs, and app_settings
+    match /sermons/{id} {
+      allow read: if isApprovedUser();
+      allow write: if isPastorAdmin();
+    }
+    
+    match /events/{id} {
+      allow read: if isApprovedUser();
+      allow write: if isPastorAdmin();
+    }
+    
+    match /gallery/{id} {
+      allow read: if isApprovedUser();
+      allow write: if isPastorAdmin();
+    }
+    
+    match /songs/{id} {
+      allow read: if isApprovedUser();
+      allow write: if isPastorAdmin();
+    }
+    
+    match /app_settings/{id} {
+      allow read: if isSignedIn(); // allow all signed in users to read settings (like daily verse)
+      allow write: if isPastorAdmin();
+    }
+  }
+}

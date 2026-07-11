@@ -1,0 +1,95 @@
+{
+  "collections": {
+    "users": {
+      "fields": {
+        "uid": "string",
+        "name": "string",
+        "email": "string",
+        "mobile": "string",
+        "village": "string",
+        "address": "string",
+        "profileImage": "string",
+        "loginMethod": "string",
+        "role": "string",
+        "status": "string",
+        "createdAt": "string"
+      },
+      "indexes": []
+    },
+    "prayer_requests": {
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "mobile": "string",
+        "email": "string",
+        "category": "string",
+        "request": "string",
+        "date": "string",
+        "status": "string",
+        "intercessorsCount": "number"
+      },
+      "indexes": []
+    },
+    "sermons": {
+      "fields": {
+        "id": "string",
+        "title": "string",
+        "speaker": "string",
+        "date": "string",
+        "type": "string",
+        "duration": "string",
+        "description": "string",
+        "videoEmbedUrl": "string",
+        "audioUrl": "string",
+        "pdfNotes": "string",
+        "readTime": "string"
+      },
+      "indexes": []
+    },
+    "events": {
+      "fields": {
+        "id": "string",
+        "title": "string",
+        "date": "string",
+        "dayOfWeek": "string",
+        "time": "string",
+        "location": "string",
+        "description": "string",
+        "category": "string"
+      },
+      "indexes": []
+    },
+    "gallery": {
+      "fields": {
+        "id": "string",
+        "url": "string",
+        "caption": "string",
+        "category": "string",
+        "date": "string"
+      },
+      "indexes": []
+    },
+    "app_settings": {
+      "fields": {
+        "id": "string",
+        "dailyVerse": "object",
+        "welcomeMessage": "string"
+      },
+      "indexes": []
+    },
+    "songs": {
+      "fields": {
+        "id": "string",
+        "title": "string",
+        "artist": "string",
+        "category": "string",
+        "type": "string",
+        "youtubeId": "string",
+        "lyrics": "string",
+        "description": "string",
+        "duration": "string"
+      },
+      "indexes": []
+    }
+  }
+}
